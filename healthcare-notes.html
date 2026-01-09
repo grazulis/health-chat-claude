@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8b9d83;
+            --deep-sage: #5d6e55;
+            --cream: #f7f4ed;
+            --warm-white: #fefdfb;
+            --soft-gray: #e8e5dc;
+            --charcoal: #2d3436;
+            --terracotta: #d4a574;
+            --sky: #b8d4e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+            color: var(--charcoal);
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139, 157, 131, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(184, 212, 232, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 50px) scale(1.05); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--deep-sage);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--sage);
+            font-weight: 400;
+        }
+
+        .card {
+            background: var(--warm-white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(93, 110, 85, 0.08);
+            border: 1px solid rgba(139, 157, 131, 0.15);
+            animation: fadeIn 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--deep-sage);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--sage);
+            border-radius: 2px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1rem;
+            border: 2px solid var(--soft-gray);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            color: var(--charcoal);
+            background: var(--warm-white);
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--sage);
+            box-shadow: 0 0 0 3px rgba(139, 157, 131, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--sage);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--deep-sage);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(93, 110, 85, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--soft-gray);
+            color: var(--charcoal);
+        }
+
+        .btn-secondary:hover {
+            background: #dbd8cd;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #c97064;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b45f53;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button:disabled:hover {
+            transform: none;
+        }
+
+        .note-item {
+            background: linear-gradient(to right, rgba(139, 157, 131, 0.03), transparent);
+            border-left: 3px solid var(--sage);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .note-date {
+            font-size: 0.875rem;
+            color: var(--sage);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .note-text {
+            color: var(--charcoal);
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .note-actions {
+            margin-top: 0.75rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .note-actions button {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, rgba(184, 212, 232, 0.1) 0%, rgba(139, 157, 131, 0.1) 100%);
+            border: 2px solid var(--sky);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(184, 212, 232, 0.2);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(184, 212, 232, 0.4);
+            }
+        }
+
+        .summary-box h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--deep-sage);
+            margin-bottom: 1rem;
+        }
+
+        .summary-content {
+            color: var(--charcoal);
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(139, 157, 131, 0.3);
+            border-top-color: var(--sage);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--sage);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .info-banner {
+            background: rgba(184, 212, 232, 0.15);
+            border-left: 4px solid var(--sky);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: var(--deep-sage);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Healthcare Notes</h1>
+            <p class="subtitle">Organize your health concerns and prepare for your doctor visit</p>
+        </header>
+
+        <div class="info-banner">
+            💡 This app uses AI to help organize your notes into clear discussion points for your doctor. Your notes are stored locally in your browser.
+        </div>
+
+        <div class="card">
+            <h2>Add New Note</h2>
+            <textarea 
+                id="noteInput" 
+                placeholder="Example: I've been experiencing headaches in the morning for the past 2 weeks. They seem to get better after coffee. Should I be concerned about this pattern?"></textarea>
+            <div class="button-group">
+                <button class="btn-primary" onclick="addNote()">Save Note</button>
+                <button class="btn-secondary" onclick="clearInput()">Clear</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>My Notes</h2>
+            <div id="notesList"></div>
+        </div>
+
+        <div class="card">
+            <h2>Discussion Summary</h2>
+            <p style="color: var(--sage); margin-bottom: 1rem;">
+                Generate a structured summary of your notes to discuss with your doctor.
+            </p>
+            <div class="button-group">
+                <button class="btn-primary" onclick="generateSummary()" id="summaryBtn">
+                    Generate Summary
+                </button>
+                <button class="btn-secondary" onclick="copySummary()" id="copyBtn" style="display: none;">
+                    Copy to Clipboard
+                </button>
+            </div>
+            <div id="summaryOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        let notes = [];
+        let currentSummary = '';
+
+        // Load notes from storage on startup
+        async function loadNotes() {
+            try {
+                const result = await window.storage.get('healthcare-notes');
+                if (result && result.value) {
+                    notes = JSON.parse(result.value);
+                    displayNotes();
+                }
+            } catch (error) {
+                console.log('No existing notes found, starting fresh');
+            }
+        }
+
+        // Save notes to storage
+        async function saveNotes() {
+            try {
+                await window.storage.set('healthcare-notes', JSON.stringify(notes));
+            } catch (error) {
+                console.error('Error saving notes:', error);
+                alert('Failed to save notes. Please try again.');
+            }
+        }
+
+        function addNote() {
+            const input = document.getElementById('noteInput');
+            const text = input.value.trim();
+
+            if (!text) {
+                alert('Please enter a note before saving.');
+                return;
+            }
+
+            const note = {
+                id: Date.now(),
+                text: text,
+                date: new Date().toLocaleString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit'
+                })
+            };
+
+            notes.unshift(note);
+            saveNotes();
+            displayNotes();
+            input.value = '';
+        }
+
+        function deleteNote(id) {
+            if (confirm('Are you sure you want to delete this note?')) {
+                notes = notes.filter(note => note.id !== id);
+                saveNotes();
+                displayNotes();
+            }
+        }
+
+        function clearInput() {
+            document.getElementById('noteInput').value = '';
+        }
+
+        function displayNotes() {
+            const notesList = document.getElementById('notesList');
+
+            if (notes.length === 0) {
+                notesList.innerHTML = `
+                    <div class="empty-state">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <p>No notes yet. Start by adding your first health concern or question above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            notesList.innerHTML = notes.map(note => `
+                <div class="note-item">
+                    <div class="note-date">${note.date}</div>
+                    <div class="note-text">${escapeHtml(note.text)}</div>
+                    <div class="note-actions">
+                        <button class="btn-danger" onclick="deleteNote(${note.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function generateSummary() {
+            if (notes.length === 0) {
+                alert('Please add some notes before generating a summary.');
+                return;
+            }
+
+            const summaryBtn = document.getElementById('summaryBtn');
+            const summaryOutput = document.getElementById('summaryOutput');
+            const copyBtn = document.getElementById('copyBtn');
+
+            summaryBtn.disabled = true;
+            summaryBtn.innerHTML = 'Generating<span class="loading"></span>';
+            summaryOutput.innerHTML = '';
+            copyBtn.style.display = 'none';
+
+            try {
+                const notesText = notes.map((note, index) => 
+                    `Note ${index + 1} (${note.date}):\n${note.text}`
+                ).join('\n\n');
+
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        messages: [{
+                            role: 'user',
+                            content: `You are a helpful medical assistant helping a patient prepare for a doctor's visit. Below are the patient's notes about their health concerns, symptoms, and questions.
+
+Your task is to:
+1. Organize these notes into clear, actionable discussion points
+2. Group related concerns together
+3. Highlight any patterns or urgent symptoms that should be prioritized
+4. Format the summary in a way that's easy to present to a doctor
+5. Include any important questions the patient has raised
+
+Please create a structured summary that will help make the doctor visit more productive and ensure nothing important is overlooked.
+
+Patient's Notes:
+${notesText}
+
+Please provide the summary in a clear, professional format that the patient can share with or discuss with their healthcare provider.`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.content && data.content[0] && data.content[0].text) {
+                    currentSummary = data.content[0].text;
+                    
+                    summaryOutput.innerHTML = `
+                        <div class="summary-box">
+                            <h3>📋 Your Healthcare Discussion Summary</h3>
+                            <div class="summary-content">${escapeHtml(currentSummary)}</div>
+                        </div>
+                    `;
+                    
+                    copyBtn.style.display = 'inline-block';
+                } else {
+                    throw new Error('Invalid response format');
+                }
+            } catch (error) {
+                console.error('Error generating summary:', error);
+                summaryOutput.innerHTML = `
+                    <div style="color: #c97064; padding: 1rem; background: rgba(201, 112, 100, 0.1); border-radius: 8px; margin-top: 1rem;">
+                        <strong>Error generating summary.</strong> Please try again.
+                    </div>
+                `;
+            } finally {
+                summaryBtn.disabled = false;
+                summaryBtn.innerHTML = 'Generate Summary';
+            }
+        }
+
+        function copySummary() {
+            if (!currentSummary) return;
+
+            navigator.clipboard.writeText(currentSummary).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '✓ Copied!';
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy to clipboard. Please select and copy the text manually.');
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Load notes when page loads
+        loadNotes();
+
+        // Allow Enter key to save note (Ctrl/Cmd + Enter in textarea)
+        document.getElementById('noteInput').addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                addNote();
+            }
+        });
+    </script>
+</body>
+</html>
